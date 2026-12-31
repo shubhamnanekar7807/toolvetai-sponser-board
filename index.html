@@ -3,636 +3,848 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@toolvetai — AI Tool Arena &amp; Sponsor Board</title>
+  <title>ToolVet AI — Independent AI Tool Comparisons &amp; Sponsorships</title>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #0e1420;
-      --surface-2: #141c2c;
-      --line: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.12);
-      --cyan: #38bdf8;
-      --teal: #2dd4bf;
-      --emerald: #34d399;
-      --orange: #ff8a3d;
-      --radius: 16px;
+      --bg: #f8f7f3;
+      --surface: #ffffff;
+      --surface-muted: #f1efe9;
+      --border: #e5e2d9;
+      --border-strong: #d0ccc0;
+      --ink: #161614;
+      --ink-secondary: #52524c;
+      --ink-muted: #76766e;
+      --accent: #0f5c52;
+      --accent-soft: #e6f1ef;
+      --danger: #b42318;
+      --radius-card: 12px;
+      --radius-ctrl: 8px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
+    html {
+      scroll-behavior: smooth;
       background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
     }
 
     body {
-      min-height: 100vh;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        radial-gradient(600px 320px at 50% -40px, rgba(251, 191, 36, 0.13), transparent 70%);
-      background-size: 48px 48px, 48px 48px, 100% 100%;
-    }
-
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 36px 20px 72px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .logo-mark {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 14px;
-      display: block;
-    }
-
-    .handle {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .tagline {
-      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       font-size: 15px;
-      margin-top: 6px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .pill-row {
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+
+    /* Top Navigation */
+    .nav {
       display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-    }
-
-    .pill.open {
-      color: var(--gold);
-      border-color: rgba(251, 191, 36, 0.45);
-      background: var(--gold-soft);
-    }
-
-    .section { margin-top: 28px; }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .section-title {
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-handle {
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+      color: var(--ink-muted);
     }
 
-    .section-note {
-      font-size: 12px;
-      color: var(--muted);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
 
-    .spotlight {
-      background: linear-gradient(180deg, rgba(251, 191, 36, 0.08), var(--surface) 58%);
-      border: 1px solid rgba(251, 191, 36, 0.5);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .ad-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--bg);
-      background: var(--gold);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .spotlight h2 {
-      font-size: 22px;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .spotlight p {
-      color: var(--muted);
+    .nav-link {
       font-size: 14px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color 140ms var(--ease);
+    }
+
+    .nav-link:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
       margin-bottom: 16px;
     }
 
-    .spotlight-meta {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
     }
 
-    .stat {
-      background: rgba(7, 9, 15, 0.65);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 6vw, 44px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 600px;
+      color: var(--ink);
     }
 
-    .stat strong { display: block; font-size: 15px; color: var(--text); }
-    .stat span { font-size: 12px; color: var(--muted); }
+    .hero-sub {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 580px;
+    }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-ctrl);
       font-size: 14px;
-      font-weight: 700;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      cursor: pointer;
+      font-weight: 500;
+      font-family: inherit;
       text-decoration: none;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 90ms var(--ease);
     }
 
-    .btn:active { transform: translateY(1px); }
-    .btn-gold { background: var(--gold); color: #111318; flex: 1; min-width: 180px; }
-    .btn-cyan { background: var(--cyan); color: #07131e; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--line); }
-    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
+    .btn:active { transform: scale(0.99); }
 
-    .queue-row {
+    .btn:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    .tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: #2c2c28; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover { background: var(--surface-muted); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover { background: #0c4b43; }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Sponsor Booking Schedule Table */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr 0.9fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 140ms var(--ease);
+    }
+
+    .slot-row:last-child { border-bottom: none; }
+    .slot-row.selected { background: var(--accent-soft); }
+
+    .slot-name {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .slot-sub {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .slot-status {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slot-price {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .pricing-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* 3-Step How It Works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 4px;
+    }
+
+    .step-num {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Editorial Filter Tabs */
+    .tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0 0 12px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .tab:hover { color: var(--ink); }
+    .tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* Review Rows */
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    .match-card:last-child { margin-bottom: 0; }
+
+    .match-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .match-tag {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 48px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .tool-row:last-of-type { margin-bottom: 0; }
+
+    .tool-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .tool-name.muted-name { color: var(--ink-secondary); }
+
+    .bar-track {
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--ink-muted);
+      border-radius: 4px;
+    }
+
+    .bar-fill.lead { background: var(--accent); }
+
+    .tool-score {
       font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+      color: var(--ink);
     }
 
-    .queue-row.selected {
-      border-color: rgba(251, 191, 36, 0.7);
-      background: rgba(251, 191, 36, 0.08);
+    .tool-catch {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: -4px;
+      margin-bottom: 6px;
     }
 
-    .queue-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .open-lbl { color: var(--emerald); font-weight: 700; font-size: 12px; }
+    .match-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    .filters {
+    .match-foot strong { font-weight: 600; color: var(--ink); }
+
+    /* Form & Draft Drawer */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-ctrl);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 140ms var(--ease);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--ink-muted); }
+
+    .err {
+      display: none;
+      font-size: 13px;
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+
+    .draft {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-ctrl);
+    }
+
+    .draft.open { display: block; }
+
+    .draft-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .draft-text {
+      white-space: pre-wrap;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .draft-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .action-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
     }
 
-    .chip {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      color: var(--bg);
-      background: var(--text);
-      border-color: var(--text);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 12px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .match-id { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
-    .match-cat { font-size: 12px; color: var(--muted); }
-
-    .fighters {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .fighter {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .fighter.winner { border-color: rgba(251, 191, 36, 0.55); }
-    .fighter-name { font-size: 15px; font-weight: 700; }
-    .score { font-size: 22px; font-weight: 800; margin: 2px 0; }
-
-    .bar {
-      height: 6px;
-      background: rgba(148, 163, 184, 0.16);
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 6px 0 8px;
-    }
-
-    .bar > i { display: block; height: 100%; border-radius: 99px; }
-    .catch { font-size: 12px; color: var(--muted); }
-    .vs { font-size: 12px; font-weight: 800; color: var(--muted); }
-
-    .verdict {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .verdict strong { color: var(--text); }
-
-    .rates {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .rate {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px 14px;
-    }
-
-    .rate .price { font-size: 20px; font-weight: 800; color: var(--gold); margin: 4px 0 6px; }
-    .rate h3 { font-size: 13px; font-weight: 700; }
-    .rate p { font-size: 12px; color: var(--muted); }
-
-    .form-grid { display: grid; gap: 10px; }
-
-    input, textarea, select {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      outline: 2px solid rgba(56, 189, 248, 0.45);
-      border-color: var(--cyan);
-    }
-
-    .field-err {
-      color: #fb7185;
-      font-size: 12px;
-      display: none;
-    }
-
-    /* Ready-to-send Draft Box (works everywhere even without desktop Mail app) */
-    .draft-box {
-      display: none;
-      margin-top: 14px;
-      background: #0a101b;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .draft-box.open { display: block; }
-    .draft-label { font-size: 12px; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
-    .draft-preview {
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-      max-height: 300px;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
-    }
-
+    /* Footer */
     footer {
-      margin-top: 38px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.7;
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 13px;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--text);
-      color: var(--bg);
-      padding: 10px 18px;
-      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease;
-      z-index: 99;
+      transition: opacity 160ms var(--ease);
+      z-index: 50;
     }
 
     .toast.show { opacity: 1; }
 
-    @media (max-width: 580px) {
-      .spotlight-meta, .rates, .fighters { grid-template-columns: 1fr; }
-      .vs { text-align: center; }
-      .section-head { flex-direction: column; align-items: flex-start; gap: 2px; }
-      .btn-row .btn { width: 100%; }
+    @media (max-width: 620px) {
+      .page { padding: 0 16px 56px; }
+      .nav-links .hide-sm { display: none; }
+      .hero { padding: 36px 0 32px; }
+      .slot-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px 12px;
+      }
+      .slot-status { grid-column: 1; }
+      .slot-price { grid-column: 2; grid-row: 1; }
+      .slot-action { grid-column: 2; grid-row: 2; }
+      .steps { grid-template-columns: 1fr; gap: 16px; }
+      .field-grid { grid-template-columns: 1fr; gap: 0; }
+      .tool-row { grid-template-columns: 112px 1fr 40px; gap: 8px; }
+      .section-head { flex-direction: column; gap: 4px; }
+      .hero-actions .btn,
+      .action-row .btn { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <svg class="logo-mark" viewBox="0 0 100 100" fill="none" aria-label="ToolVet AI Shield Crown Logo">
-        <circle cx="50" cy="50" r="46" fill="#0e1420" stroke="url(#ringGrad)" stroke-width="4" />
-        <path d="M35 28L39 17L50 24L61 17L65 28Z" fill="#fbbf24" />
-        <path d="M50 32L70 39V59C70 70 50 81 50 81C50 81 30 70 30 59V39L50 32Z" fill="#07090f" stroke="url(#ringGrad)" stroke-width="3.2" />
-        <path d="M40 55L47 62L62 46" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-        <defs>
-          <linearGradient id="ringGrad" x1="0" y1="0" x2="100" y2="100">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="100%" stop-color="#34d399" />
-          </linearGradient>
-        </defs>
-      </svg>
+  <div class="page">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#161614" />
+          <path d="M16 6L24 9.5V16.8C24 21.8 16 26 16 26C16 26 8 21.8 8 16.8V9.5L16 6Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M12.2 15.8L14.8 18.4L19.8 13" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">ToolVet AI</span>
+        <span class="brand-handle">@toolvetai</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link hide-sm" href="#reviews">Reviews</a>
+        <a class="nav-link" href="#sponsor">Sponsor</a>
+        <a class="nav-link" href="#submit">Submit</a>
+      </div>
+    </nav>
 
-      <div class="handle">@toolvetai</div>
-      <p class="tagline">AI Tool Arena &mdash; 1v1 honest vetting. Real pros + the catch, every Reel.</p>
-      <div class="pill-row">
-        <span class="pill open">Week 1 Sponsor Slot: Open</span>
-        <span class="pill">US / Global Audience</span>
-        <span class="pill">Independent Scorecards</span>
+    <header class="hero">
+      <div class="availability"><span class="status-dot" aria-hidden="true"></span>Open for sponsors &middot; Week 1 available</div>
+      <h1>Sponsor a 1v1 AI tool review</h1>
+      <p class="hero-sub">Short-form vertical comparisons on Instagram Reels and YouTube Shorts for a US and global audience. One exclusive brand per week, clearly labeled #ad. Paid slots never change the scorecard.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#sponsor">See open weeks</a>
+        <a class="btn btn-secondary" href="#submit">Submit a tool</a>
       </div>
     </header>
 
-    <!-- 1. Weekly Exclusive Spotlight Slot -->
-    <section class="section">
+    <!-- Sponsor Schedule (Simple 1-2-3 Booking) -->
+    <section class="section" id="sponsor">
       <div class="section-head">
-        <h2 class="section-title">Weekly #1 Spotlight Slot</h2>
-        <span class="section-note">Exclusive &middot; 1 brand / week</span>
+        <h2>Weekly sponsor slots</h2>
+        <span class="meta">1 brand per week &middot; USD launch rates</span>
       </div>
-      <div class="spotlight">
-        <span class="ad-badge">Sponsored (#ad)</span>
-        <h2>Feature Your AI Tool Here for 7 Days</h2>
-        <p>One exclusive partner per week gets this top bio-board banner plus a labeled <strong>Sponsored by</strong> tag across that week&rsquo;s Reels. Payment never buys a fake score &mdash; honest catches stay intact.</p>
-        <div class="spotlight-meta">
-          <div class="stat"><strong>$50&ndash;$100</strong><span>Launch rate / 7 days</span></div>
-          <div class="stat"><strong>1 Slot Only</strong><span>No mid-week bumping</span></div>
-          <div class="stat"><strong>#ad Labeled</strong><span>FTC &amp; Meta compliant</span></div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-gold" id="reserveTopBtn" type="button">Reserve Next Available Week</button>
-          <button class="btn btn-ghost" id="copyEmailBtn" type="button">Copy Email</button>
+
+      <div class="panel" id="slotList">
+        <div class="slot-row" data-week="Week 1 (Current)">
+          <div>
+            <span class="slot-name">Week 1</span>
+            <span class="slot-sub">Current 7-day banner &amp; Reel tag</span>
+          </div>
+          <span class="slot-status"><span class="status-dot" aria-hidden="true"></span>Open</span>
+          <span class="slot-price mono">$50&ndash;$100</span>
+          <button class="btn btn-secondary btn-sm slot-btn" type="button" data-week="Week 1 (Current)">Reserve</button>
         </div>
 
-        <div class="draft-box" id="sponsorDraftBox">
-          <div class="draft-label" id="sponsorDraftTitle">Ready-to-Send Sponsor Inquiry</div>
-          <div class="draft-preview" id="sponsorDraftText"></div>
-          <div class="btn-row">
-            <a class="btn btn-cyan btn-sm" id="sponsorGmailBtn" href="#" target="_blank" rel="noopener">Open in Gmail Web</a>
-            <button class="btn btn-ghost btn-sm" id="copySponsorDraftBtn" type="button">Copy Draft</button>
-            <a class="btn btn-ghost btn-sm" id="sponsorMailtoBtn" href="#">Default Mail App</a>
+        <div class="slot-row" data-week="Week 2 (Next week)">
+          <div>
+            <span class="slot-name">Week 2</span>
+            <span class="slot-sub">Next 7-day banner &amp; Reel tag</span>
           </div>
-          <p class="section-note" style="margin-top:8px;">Tip: If <strong>Default Mail App</strong> does not open on your PC, use <strong>Open in Gmail Web</strong> or <strong>Copy Draft</strong>.</p>
+          <span class="slot-status"><span class="status-dot" aria-hidden="true"></span>Open</span>
+          <span class="slot-price mono">$50&ndash;$100</span>
+          <button class="btn btn-secondary btn-sm slot-btn" type="button" data-week="Week 2 (Next week)">Reserve</button>
+        </div>
+
+        <div class="slot-row" data-week="Week 3 (Following week)">
+          <div>
+            <span class="slot-name">Week 3</span>
+            <span class="slot-sub">Early reservation</span>
+          </div>
+          <span class="slot-status"><span class="status-dot" aria-hidden="true"></span>Open</span>
+          <span class="slot-price mono">$50&ndash;$100</span>
+          <button class="btn btn-secondary btn-sm slot-btn" type="button" data-week="Week 3 (Following week)">Reserve</button>
+        </div>
+      </div>
+
+      <p class="pricing-note">What is included: one exclusive top listing on this page for 7 full days plus a labeled <span class="mono">#ad</span> mention across that week&rsquo;s Reels. Single dedicated Reel match: <span class="mono">$50&ndash;$100</span> (launch tier, under 2k avg views). Optional recurring SaaS affiliate link (<span class="mono">20&ndash;30%</span>).</p>
+
+      <div class="draft" id="sponsorDraftBox">
+        <div class="draft-title" id="sponsorDraftTitle">Booking email draft</div>
+        <div class="draft-text mono" id="sponsorDraftText"></div>
+        <div class="action-row">
+          <a class="btn btn-accent btn-sm" id="sponsorGmailBtn" href="#" target="_blank" rel="noopener">Open in Gmail Web</a>
+          <button class="btn btn-secondary btn-sm" id="copySponsorDraftBtn" type="button">Copy draft</button>
+          <a class="btn btn-secondary btn-sm" id="sponsorMailtoBtn" href="#">Default mail app</a>
+        </div>
+        <p class="draft-hint">No default mail app set on Windows? Use Open in Gmail Web or Copy draft.</p>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+      <div class="section-head">
+        <h2>How sponsorship works</h2>
+        <span class="meta">Three steps</span>
+      </div>
+      <div class="steps">
+        <div>
+          <div class="step-num mono">01</div>
+          <div class="step-title">Pick an open week</div>
+          <p class="step-desc">No bidding wars or mid-week bumping. Once booked, the week is yours for 7 days.</p>
+        </div>
+        <div>
+          <div class="step-num mono">02</div>
+          <div class="step-title">Share your tool details</div>
+          <p class="step-desc">Send your website URL, free-tier terms, and the rival you want compared against.</p>
+        </div>
+        <div>
+          <div class="step-num mono">03</div>
+          <div class="step-title">Confirm and publish</div>
+          <p class="step-desc">Every review states real pros and real limits with an <span class="mono">#ad</span> disclosure.</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. Sponsor Queue -->
-    <section class="section">
+    <!-- Published Reviews -->
+    <section class="section" id="reviews">
       <div class="section-head">
-        <h2 class="section-title">Upcoming Spotlight Queue</h2>
-        <span class="section-note">Tap a week to reserve</span>
-      </div>
-      <div class="queue-row" data-week="Week 1 (Current slot)">
-        <div class="queue-meta"><strong>Week 1</strong><span class="open-lbl">OPEN &middot; $50&ndash;$100</span></div>
-        <button class="btn btn-ghost btn-sm queue-btn" type="button" data-week="Week 1 (Current slot)">Select</button>
-      </div>
-      <div class="queue-row" data-week="Week 2 (Next week)">
-        <div class="queue-meta"><strong>Week 2</strong><span class="open-lbl">OPEN &middot; $50&ndash;$100</span></div>
-        <button class="btn btn-ghost btn-sm queue-btn" type="button" data-week="Week 2 (Next week)">Select</button>
-      </div>
-      <div class="queue-row" data-week="Week 3 (Early reservation)">
-        <div class="queue-meta"><strong>Week 3</strong><span class="open-lbl">OPEN</span></div>
-        <button class="btn btn-ghost btn-sm queue-btn" type="button" data-week="Week 3 (Early reservation)">Select</button>
-      </div>
-    </section>
-
-    <!-- 3. Honest Arena Leaderboard -->
-    <section class="section">
-      <div class="section-head">
-        <h2 class="section-title">Arena Leaderboard (Not For Sale)</h2>
-        <span class="section-note" id="matchCount">Showing 3 matches</span>
+        <h2>Published scorecards</h2>
+        <span class="meta mono" id="matchCount">3 entries</span>
       </div>
 
-      <div class="filters" role="tablist" aria-label="Filter matches">
-        <button class="chip active" data-filter="all" type="button">All Matches</button>
-        <button class="chip" data-filter="automation" type="button">Automation</button>
-        <button class="chip" data-filter="study" type="button">PDF &amp; Study</button>
-        <button class="chip" data-filter="upcoming" type="button">Up Next</button>
+      <div class="tabs" role="tablist" aria-label="Filter reviews">
+        <button class="tab active" type="button" data-filter="all">All</button>
+        <button class="tab" type="button" data-filter="study">PDF &amp; study</button>
+        <button class="tab" type="button" data-filter="automation">Automation</button>
+        <button class="tab" type="button" data-filter="upcoming">Upcoming</button>
       </div>
 
-      <article class="card" data-cat="study">
-        <div class="card-top">
-          <span class="match-id">MATCH #02 &middot; PDF &amp; STUDY</span>
-          <span class="match-cat">Scorecard Verdict</span>
+      <article class="match-card" data-cat="study">
+        <div class="match-head">
+          <span class="match-tag">Match 02 &middot; PDF &amp; study</span>
+          <span>Published</span>
         </div>
-        <div class="fighters">
-          <div class="fighter winner">
-            <div class="fighter-name" style="color: var(--teal);">NotebookLM</div>
-            <div class="score" style="color: var(--gold);">82</div>
-            <div class="bar"><i style="width: 82%; background: var(--teal);"></i></div>
-            <div class="catch">Catch: 3 Audio Overviews / 24h free</div>
-          </div>
-          <div class="vs">VS</div>
-          <div class="fighter">
-            <div class="fighter-name" style="color: var(--orange);">ChatGPT Free</div>
-            <div class="score">68</div>
-            <div class="bar"><i style="width: 68%; background: var(--orange);"></i></div>
-            <div class="catch">Catch: 3 file uploads / day cap</div>
-          </div>
+        <div class="tool-row">
+          <span class="tool-name">NotebookLM</span>
+          <div class="bar-track"><div class="bar-fill lead" style="width: 82%;"></div></div>
+          <span class="tool-score mono">82</span>
+          <span class="tool-catch">Up to 50 sources per notebook. Catch: 3 Audio Overviews per 24 hours on free.</span>
         </div>
-        <div class="verdict">
-          <span><strong>Winner:</strong> NotebookLM (50 sources + Audio Overviews)</span>
+        <div class="tool-row">
+          <span class="tool-name muted-name">ChatGPT Free</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 68%;"></div></div>
+          <span class="tool-score mono">68</span>
+          <span class="tool-catch">Strong voice and coding. Catch: 3 file uploads per day on free.</span>
+        </div>
+        <div class="match-foot">
+          <span><strong>Verdict:</strong> NotebookLM wins heavy PDFs</span>
           <span>ChatGPT wins live voice &amp; coding</span>
         </div>
       </article>
 
-      <article class="card" data-cat="automation">
-        <div class="card-top">
-          <span class="match-id">MATCH #01 &middot; AUTOMATION</span>
-          <span class="match-cat">24h Community Vote</span>
+      <article class="match-card" data-cat="automation">
+        <div class="match-head">
+          <span class="match-tag">Match 01 &middot; Self-hosted automation</span>
+          <span>Community vote</span>
         </div>
-        <div class="fighters">
-          <div class="fighter">
-            <div class="fighter-name" style="color: var(--cyan);">n8n</div>
-            <div class="score">70</div>
-            <div class="bar"><i style="width: 70%; background: var(--cyan);"></i></div>
-            <div class="catch">Catch: Fair-code license (not pure MIT)</div>
-          </div>
-          <div class="vs">VS</div>
-          <div class="fighter winner">
-            <div class="fighter-name" style="color: var(--emerald);">Activepieces</div>
-            <div class="score" style="color: var(--gold);">76</div>
-            <div class="bar"><i style="width: 76%; background: var(--emerald);"></i></div>
-            <div class="catch">Catch: Enterprise modules commercial</div>
-          </div>
+        <div class="tool-row">
+          <span class="tool-name">Activepieces</span>
+          <div class="bar-track"><div class="bar-fill lead" style="width: 76%;"></div></div>
+          <span class="tool-score mono">76</span>
+          <span class="tool-catch">MIT-licensed community core. Catch: enterprise modules are commercial.</span>
         </div>
-        <div class="verdict">
-          <span><strong>Split Call:</strong> Activepieces (MIT edge) vs n8n (400+ depth)</span>
-          <span>Vote live in IG comments</span>
+        <div class="tool-row">
+          <span class="tool-name muted-name">n8n</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
+          <span class="tool-score mono">70</span>
+          <span class="tool-catch">400+ integrations &amp; AI agents. Catch: fair-code license, not pure MIT.</span>
+        </div>
+        <div class="match-foot">
+          <span><strong>Verdict:</strong> Split call by license vs depth</span>
+          <span>Vote open in IG comments</span>
         </div>
       </article>
 
-      <article class="card" data-cat="upcoming">
-        <div class="card-top">
-          <span class="match-id">MATCH #03 &middot; UP NEXT</span>
-          <span class="match-cat">AI Search</span>
+      <article class="match-card" data-cat="upcoming">
+        <div class="match-head">
+          <span class="match-tag">Match 03 &middot; AI web search</span>
+          <span>Queued</span>
         </div>
-        <div class="fighters">
-          <div class="fighter">
-            <div class="fighter-name" style="color: var(--cyan);">Perplexity</div>
-            <div class="score">&mdash;</div>
-            <div class="catch">Inline footnotes &amp; 3 Pro Searches / day</div>
-          </div>
-          <div class="vs">VS</div>
-          <div class="fighter">
-            <div class="fighter-name" style="color: #a78bfa;">ChatGPT Search</div>
-            <div class="score">&mdash;</div>
-            <div class="catch">Web search inside full chat workflow</div>
-          </div>
+        <div class="tool-row">
+          <span class="tool-name">Perplexity</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+          <span class="tool-score mono">&mdash;</span>
+          <span class="tool-catch">Inline footnotes &amp; source cards. Free limit: 3 Pro Searches per day.</span>
         </div>
-        <div class="verdict">
-          <span><strong>Status:</strong> Plates ready &mdash; queued for release</span>
-          <span>Follow @toolvetai for the drop</span>
+        <div class="tool-row">
+          <span class="tool-name muted-name">ChatGPT Search</span>
+          <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+          <span class="tool-score mono">&mdash;</span>
+          <span class="tool-catch">Conversational web search inside full chat threads.</span>
+        </div>
+        <div class="match-foot">
+          <span><strong>Status:</strong> Not scored yet</span>
+          <span>Next release</span>
         </div>
       </article>
     </section>
 
-    <!-- 4. Launch Rate Card -->
-    <section class="section">
+    <!-- Contact / Submit Form -->
+    <section class="section" id="submit" style="border-bottom: none; padding-bottom: 24px;">
       <div class="section-head">
-        <h2 class="section-title">Sponsor Rate Card (USD &middot; Launch Phase)</h2>
-        <span class="section-note">Based on avg views</span>
+        <h2>Contact or submit a tool</h2>
+        <span class="meta">Generates a ready-to-send email</span>
       </div>
-      <div class="rates">
-        <div class="rate">
-          <h3>Single Match (#ad)</h3>
-          <div class="price">$50&ndash;$100</div>
-          <p>1 dedicated 1v1 vetting Reel (&lt;2k avg views launch tier).</p>
-        </div>
-        <div class="rate">
-          <h3>Weekly Spotlight</h3>
-          <div class="price">$50&ndash;$100</div>
-          <p>Top bio banner for 7 full days. Exclusive, 1 brand per week.</p>
-        </div>
-        <div class="rate">
-          <h3>Affiliate Add-On</h3>
-          <div class="price">20&ndash;30%</div>
-          <p>Recurring SaaS affiliate link paired with honest tool review.</p>
-        </div>
-      </div>
-    </section>
 
-    <!-- 5. Submit a Tool -->
-    <section class="section" id="submitSection">
-      <div class="section-head">
-        <h2 class="section-title">Founders: Submit a Tool for the Arena</h2>
-        <span class="section-note">Generates instant email draft</span>
-      </div>
-      <form class="card form-grid" id="submitForm" novalidate>
-        <input id="toolName" type="text" placeholder="Your AI tool name (e.g. AcmeAI)" />
-        <input id="toolUrl" type="url" placeholder="https://yourtool.com" />
-        <select id="toolPlan">
-          <option value="Free review consideration">Free Arena Review Consideration</option>
-          <option value="Sponsored Match (#ad) — $50–$100 launch tier">Sponsored Match (#ad) &mdash; $50&ndash;$100 launch tier</option>
-          <option value="Weekly Spotlight Banner — $50–$100 / 7 days">Weekly Spotlight Banner &mdash; $50&ndash;$100 / 7 days</option>
-        </select>
-        <textarea id="toolRival" rows="2" placeholder="Which rival tool should we pit it against? (plus any free-tier catch)"></textarea>
-        <div class="field-err" id="formErr">Please enter a tool name and a valid https:// website URL.</div>
-        <button class="btn btn-gold" type="submit">Generate Email Submission</button>
-
-        <div class="draft-box" id="submitDraftBox">
-          <div class="draft-label">Submission Draft Ready &mdash; Send via Gmail, Mail App, or Copy</div>
-          <div class="draft-preview" id="submitDraftText"></div>
-          <div class="btn-row">
-            <a class="btn btn-cyan btn-sm" id="submitGmailBtn" href="#" target="_blank" rel="noopener">Open in Gmail Web</a>
-            <button class="btn btn-ghost btn-sm" id="copySubmitDraftBtn" type="button">Copy Draft</button>
-            <a class="btn btn-ghost btn-sm" id="submitMailtoBtn" href="#">Default Mail App</a>
+      <form class="form-card" id="submitForm" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="toolName">Tool or brand name</label>
+            <input id="toolName" type="text" placeholder="Example: Acme AI" />
           </div>
-          <p class="section-note" style="margin-top:8px;">Tip: If <strong>Default Mail App</strong> does not open on your PC, use <strong>Open in Gmail Web</strong> or <strong>Copy Draft</strong>.</p>
+          <div class="field">
+            <label for="toolUrl">Website</label>
+            <input id="toolUrl" type="url" placeholder="https://example.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="toolPlan">Inquiry type</label>
+          <select id="toolPlan">
+            <option value="Weekly Sponsor Slot ($50–$100 / 7 days)">Book weekly sponsor slot ($50–$100 / 7 days)</option>
+            <option value="Single Sponsored Match ($50–$100, #ad)">Book single sponsored match ($50–$100, #ad)</option>
+            <option value="Free review consideration">Submit a tool for free review consideration</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="toolRival">Rival tool or free-tier details (optional)</label>
+          <textarea id="toolRival" rows="2" placeholder="Which rival should we compare against, and what is the main free-tier limit?"></textarea>
+        </div>
+
+        <div class="err" id="formErr" role="alert">Enter a tool name and a valid website URL (for example, example.com).</div>
+        <button class="btn btn-primary" type="submit">Create email draft</button>
+
+        <div class="draft" id="submitDraftBox">
+          <div class="draft-title">Your email draft is ready</div>
+          <div class="draft-text mono" id="submitDraftText"></div>
+          <div class="action-row">
+            <a class="btn btn-accent btn-sm" id="submitGmailBtn" href="#" target="_blank" rel="noopener">Open in Gmail Web</a>
+            <button class="btn btn-secondary btn-sm" id="copySubmitDraftBtn" type="button">Copy draft</button>
+            <a class="btn btn-secondary btn-sm" id="submitMailtoBtn" href="#">Default mail app</a>
+          </div>
+          <p class="draft-hint">If Default mail app does not open on your computer, use Open in Gmail Web or Copy draft.</p>
         </div>
       </form>
     </section>
 
     <footer>
-      Sponsored placements are always labeled <strong>#ad / Sponsored</strong> and never influence Arena scores.<br />
-      Business &amp; collabs: <strong>toolvetai@gmail.com</strong>
+      <div>
+        Paid placements are labeled <span class="mono">#ad</span> and never influence review scores.<br />
+        Verified facts only. Updates published alongside each new Match.
+      </div>
+      <div class="footer-email">
+        <span class="mono" style="color: var(--ink);">toolvetai@gmail.com</span>
+        <button class="text-btn" id="copyEmailBtn" type="button">Copy</button>
+      </div>
     </footer>
-  </main>
+  </div>
 
-  <div class="toast" id="toast" role="status">Copied!</div>
+  <div class="toast" id="toast" role="status">Copied</div>
 
   <script>
     const EMAIL = 'toolvetai@gmail.com';
@@ -670,110 +882,89 @@
       return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
-    // 1. Copy email button
+    // Copy email in footer
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     copyEmailBtn.addEventListener('click', () => {
       copyText(EMAIL, `Copied ${EMAIL}`);
-      copyEmailBtn.textContent = 'Copied!';
-      setTimeout(() => { copyEmailBtn.textContent = 'Copy Email'; }, 1800);
+      copyEmailBtn.textContent = 'Copied';
+      setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 1800);
     });
 
-    // 2. Sponsor inquiry draft + selectable queue weeks
-    let selectedWeek = 'Week 1 (Current slot)';
+    // Sponsor week selection & draft
     const sponsorDraftBox = document.getElementById('sponsorDraftBox');
     const sponsorDraftTitle = document.getElementById('sponsorDraftTitle');
     const sponsorDraftText = document.getElementById('sponsorDraftText');
     const sponsorGmailBtn = document.getElementById('sponsorGmailBtn');
     const sponsorMailtoBtn = document.getElementById('sponsorMailtoBtn');
-    let currentSponsorFullDraft = '';
+    let currentSponsorDraft = '';
 
-    function openSponsorDraft(weekLabel, shouldScroll) {
-      selectedWeek = weekLabel;
-      document.querySelectorAll('.queue-row').forEach((row) => {
-        const isSel = row.dataset.week === weekLabel;
-        row.classList.toggle('selected', isSel);
-        const qBtn = row.querySelector('.queue-btn');
-        if (qBtn) {
-          qBtn.textContent = isSel ? 'Selected' : 'Select';
-          qBtn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
-        }
-      });
-      const subject = `Weekly Spotlight Slot (${weekLabel}) — @toolvetai`;
-      const body = `Hi ToolVet AI,\n\nI'd like to reserve ${weekLabel} ($50–$100 launch rate, #ad labeled).\n\nTool name: \nWebsite: \nRecurring affiliate available?: Yes / No\nNotes: `;
-      currentSponsorFullDraft = `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
-      sponsorDraftTitle.textContent = `Ready-to-Send Sponsor Inquiry — ${weekLabel}`;
-      sponsorDraftText.textContent = currentSponsorFullDraft;
-      sponsorGmailBtn.href = gmailUrl(subject, body);
-      sponsorMailtoBtn.href = mailtoUrl(subject, body);
-      sponsorDraftBox.classList.add('open');
-      if (shouldScroll) {
-        sponsorDraftBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      showToast(`Selected ${weekLabel}`);
-    }
-
-    document.getElementById('reserveTopBtn').addEventListener('click', () => {
-      openSponsorDraft(selectedWeek, false);
-    });
-
-    document.querySelectorAll('.queue-btn').forEach((btn) => {
+    document.querySelectorAll('.slot-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openSponsorDraft(btn.dataset.week, true);
+        const week = btn.dataset.week;
+        document.querySelectorAll('.slot-row').forEach((row) => {
+          const active = row.dataset.week === week;
+          row.classList.toggle('selected', active);
+          const rb = row.querySelector('.slot-btn');
+          if (rb) {
+            rb.textContent = active ? 'Selected' : 'Reserve';
+            rb.setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+        });
+        const subject = `Sponsor Inquiry: ${week} — ToolVet AI`;
+        const body = `Hi ToolVet AI,\n\nI would like to reserve ${week} ($50–$100 launch rate, #ad labeled).\n\nTool name: \nWebsite: \nAffiliate program available? Yes / No\nNotes: `;
+        currentSponsorDraft = `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
+        sponsorDraftTitle.textContent = `Booking email draft — ${week}`;
+        sponsorDraftText.textContent = currentSponsorDraft;
+        sponsorGmailBtn.href = gmailUrl(subject, body);
+        sponsorMailtoBtn.href = mailtoUrl(subject, body);
+        sponsorDraftBox.classList.add('open');
+        sponsorDraftBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showToast(`Selected ${week}`);
       });
     });
 
     document.getElementById('copySponsorDraftBtn').addEventListener('click', () => {
-      copyText(currentSponsorFullDraft, 'Sponsor draft copied!');
+      copyText(currentSponsorDraft, 'Draft copied');
     });
 
     sponsorMailtoBtn.addEventListener('click', () => {
-      showToast('If no Mail app opens, click Open in Gmail Web or Copy Draft');
+      showToast('No mail app? Use Open in Gmail Web or Copy draft');
     });
 
-    // 3. Leaderboard filter chips + live count
-    const chips = document.querySelectorAll('.chip');
-    const cards = document.querySelectorAll('.card[data-cat]');
+    // Editorial filter tabs
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.match-card[data-cat]');
     const matchCount = document.getElementById('matchCount');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        const filter = chip.dataset.filter;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
         let visible = 0;
         cards.forEach((card) => {
           const show = (filter === 'all' || card.dataset.cat === filter);
           card.style.display = show ? '' : 'none';
           if (show) visible += 1;
         });
-        matchCount.textContent = `Showing ${visible} ${visible === 1 ? 'match' : 'matches'}`;
+        matchCount.textContent = `${visible} ${visible === 1 ? 'entry' : 'entries'}`;
       });
     });
 
-    // Escape key closes open draft boxes cleanly
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        sponsorDraftBox.classList.remove('open');
-        submitDraftBox.classList.remove('open');
-      }
-    });
-
-    // Clear inline validation error as soon as user starts typing again
-    ['toolName', 'toolUrl'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', () => {
-        if (formErr.style.display === 'block') {
-          formErr.style.display = 'none';
-        }
-      });
-    });
-
-    // 4. Founder tool submission form with validation + instant draft box
+    // Contact / Tool submission form
     const submitForm = document.getElementById('submitForm');
     const formErr = document.getElementById('formErr');
     const submitDraftBox = document.getElementById('submitDraftBox');
     const submitDraftText = document.getElementById('submitDraftText');
     const submitGmailBtn = document.getElementById('submitGmailBtn');
     const submitMailtoBtn = document.getElementById('submitMailtoBtn');
-    let currentSubmitFullDraft = '';
+    let currentSubmitDraft = '';
+
+    ['toolName', 'toolUrl'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        if (formErr.style.display === 'block') formErr.style.display = 'none';
+      });
+    });
 
     submitForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -782,40 +973,46 @@
       const plan = document.getElementById('toolPlan').value;
       const rival = document.getElementById('toolRival').value.trim() || 'Not specified';
 
-      if (url && !/^https?:\/\//i.test(url)) {
-        url = `https://${url}`;
-      }
-      let validUrl = false;
+      if (url && !/^https?:\/\//i.test(url)) url = `https://${url}`;
+      let valid = false;
       try {
-        const parsed = new URL(url);
-        validUrl = /^https?:$/i.test(parsed.protocol) && parsed.hostname.includes('.') && !/\s/.test(url);
+        const u = new URL(url);
+        valid = /^https?:$/i.test(u.protocol) && u.hostname.includes('.') && !/\s/.test(url);
       } catch {
-        validUrl = false;
+        valid = false;
       }
 
-      if (!name || !validUrl) {
+      if (!name || !valid) {
         formErr.style.display = 'block';
         submitDraftBox.classList.remove('open');
         return;
       }
       formErr.style.display = 'none';
 
-      const subject = `Arena Submission: ${name} (${plan.split('—')[0].trim()})`;
-      const body = `Hi ToolVet AI,\n\nTool: ${name}\nWebsite: ${url}\nOption: ${plan}\nRival / Free-tier catch: ${rival}\n`;
-      currentSubmitFullDraft = `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
-      submitDraftText.textContent = currentSubmitFullDraft;
+      const subject = `ToolVet AI: ${name} — ${plan.split('(')[0].trim()}`;
+      const body = `Hi ToolVet AI,\n\nTool / brand: ${name}\nWebsite: ${url}\nInquiry: ${plan}\nRival / free-tier notes: ${rival}\n`;
+      currentSubmitDraft = `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
+      submitDraftText.textContent = currentSubmitDraft;
       submitGmailBtn.href = gmailUrl(subject, body);
       submitMailtoBtn.href = mailtoUrl(subject, body);
       submitDraftBox.classList.add('open');
-      showToast('Submission draft ready!');
+      showToast('Email draft ready');
     });
 
     document.getElementById('copySubmitDraftBtn').addEventListener('click', () => {
-      copyText(currentSubmitFullDraft, 'Submission draft copied!');
+      copyText(currentSubmitDraft, 'Draft copied');
     });
 
     submitMailtoBtn.addEventListener('click', () => {
-      showToast('If no Mail app opens, click Open in Gmail Web or Copy Draft');
+      showToast('No mail app? Use Open in Gmail Web or Copy draft');
+    });
+
+    // Escape closes draft boxes
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        sponsorDraftBox.classList.remove('open');
+        submitDraftBox.classList.remove('open');
+      }
     });
   </script>
 </body>

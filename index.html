@@ -635,7 +635,7 @@
             <span class="slot-sub">Current 7-day banner &amp; Reel tag</span>
           </div>
           <span class="slot-status"><span class="status-dot" aria-hidden="true"></span>Open</span>
-          <span class="slot-price mono">$50&ndash;$100</span>
+          <span class="slot-price mono">$120 / wk</span>
           <button class="btn btn-secondary btn-sm slot-btn" type="button" data-week="Week 1 (Current)">Reserve</button>
         </div>
 
@@ -645,7 +645,7 @@
             <span class="slot-sub">Next 7-day banner &amp; Reel tag</span>
           </div>
           <span class="slot-status"><span class="status-dot" aria-hidden="true"></span>Open</span>
-          <span class="slot-price mono">$50&ndash;$100</span>
+          <span class="slot-price mono">$120 / wk</span>
           <button class="btn btn-secondary btn-sm slot-btn" type="button" data-week="Week 2 (Next week)">Reserve</button>
         </div>
 
@@ -655,12 +655,12 @@
             <span class="slot-sub">Early reservation</span>
           </div>
           <span class="slot-status"><span class="status-dot" aria-hidden="true"></span>Open</span>
-          <span class="slot-price mono">$50&ndash;$100</span>
+          <span class="slot-price mono">$120 / wk</span>
           <button class="btn btn-secondary btn-sm slot-btn" type="button" data-week="Week 3 (Following week)">Reserve</button>
         </div>
       </div>
 
-      <p class="pricing-note">What is included: one exclusive top listing on this page for 7 full days plus a labeled <span class="mono">#ad</span> mention across that week&rsquo;s Reels. Single dedicated Reel match: <span class="mono">$50&ndash;$100</span> (launch tier, under 2k avg views). Optional recurring SaaS affiliate link (<span class="mono">20&ndash;30%</span>).</p>
+      <p class="pricing-note">What is included: one exclusive top listing on this page for 7 full days plus a labeled <span class="mono">#ad</span> mention across that week&rsquo;s Reels (<span class="mono">$120 / wk</span>). Prefer to test one Reel first? Single dedicated 1v1 match: <span class="mono">$50</span> (<span class="mono">#ad</span>). Optional recurring SaaS affiliate link (<span class="mono">20&ndash;30%</span>).</p>
 
       <div class="draft" id="sponsorDraftBox">
         <div class="draft-title" id="sponsorDraftTitle">Booking email draft</div>
@@ -805,9 +805,9 @@
         <div class="field">
           <label for="toolPlan">Inquiry type</label>
           <select id="toolPlan">
-            <option value="Weekly Sponsor Slot ($50–$100 / 7 days)">Book weekly sponsor slot ($50–$100 / 7 days)</option>
-            <option value="Single Sponsored Match ($50–$100, #ad)">Book single sponsored match ($50–$100, #ad)</option>
-            <option value="Free review consideration">Submit a tool for free review consideration</option>
+            <option value="Weekly Sponsor Slot ($120 / 7 days)">Book weekly sponsor slot ($120 / 7 days)</option>
+            <option value="Single Sponsored Match ($50, #ad)">Book single sponsored match ($50, #ad)</option>
+            <option value="Free review consideration ($0)">Submit a tool for free review consideration ($0)</option>
           </select>
         </div>
 
@@ -911,7 +911,7 @@
           }
         });
         const subject = `Sponsor Inquiry: ${week} — ToolVet AI`;
-        const body = `Hi ToolVet AI,\n\nI would like to reserve ${week} ($50–$100 launch rate, #ad labeled).\n\nTool name: \nWebsite: \nAffiliate program available? Yes / No\nNotes: `;
+        const body = `Hi ToolVet AI,\n\nI would like to reserve ${week} ($120 / 7 days, #ad labeled).\n\nTool name: \nWebsite: \nAffiliate program available? Yes / No\nNotes: `;
         currentSponsorDraft = `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
         sponsorDraftTitle.textContent = `Booking email draft — ${week}`;
         sponsorDraftText.textContent = currentSponsorDraft;
